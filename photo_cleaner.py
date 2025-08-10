@@ -40,7 +40,7 @@ class PhotoCleaner:
     def get_jpeg_base_names(self) -> Set[str]:
         """Get base names of all JPEG files in the folder."""
         jpeg_files = self.find_files_by_extensions(self.jpeg_extensions)
-        return {self.get_base_name(f) for f in jpeg_files}
+        return {self.get_base_name(f).lower() for f in jpeg_files}
     
     def get_raw_files_to_delete(self) -> List[Path]:
         """Get list of RAW files that don't have corresponding JPEG files."""
@@ -49,7 +49,7 @@ class PhotoCleaner:
         
         files_to_delete = []
         for raw_file in raw_files:
-            base_name = self.get_base_name(raw_file)
+            base_name = self.get_base_name(raw_file).lower()
             if base_name not in jpeg_base_names:
                 files_to_delete.append(raw_file)
         
