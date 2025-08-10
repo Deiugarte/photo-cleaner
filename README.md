@@ -13,21 +13,77 @@ When working with RAW photo files, photographers often end up with both RAW file
 - Dry run mode to preview what would be deleted
 - Interactive confirmation before deleting files
 - Clear error handling and user feedback
+- **Multiple user interfaces**: Command line, Web GUI, and Interactive terminal
+- Cross-platform compatibility (Windows, macOS, Linux)
 
-## Usage
+## User Interfaces
 
-### Basic Usage
+### 1. Command Line Interface (CLI)
+
+The original command-line interface for advanced users and automation:
 
 ```bash
 python photo_cleaner.py /path/to/your/photo/folder
 ```
 
-### Dry Run (Preview Mode)
+### 2. Web GUI
+
+A modern web-based interface that runs in your browser:
+
+```bash
+python photo_cleaner_web.py
+```
+
+Then open http://localhost:5000 in your browser. Features:
+- 📁 Folder selection with path input
+- ☑️ Dry run checkbox (enabled by default)
+- 📋 File list preview with sizes
+- 🎯 One-click scanning and cleaning
+- 💻 Works on any device with a web browser
+
+### 3. Interactive Terminal
+
+A user-friendly menu-driven terminal interface:
+
+```bash
+python photo_cleaner_interactive.py
+```
+
+Features:
+- 📚 Step-by-step guided workflow
+- 🔧 Easy mode switching (dry run/deletion)
+- 📊 Detailed file information and statistics
+- ❓ Built-in help and safety tips
+- ⚡ Real-time feedback and progress
+
+## Usage Examples
+
+### Command Line Usage
+
+#### Basic Usage
+
+```bash
+python photo_cleaner.py /path/to/your/photo/folder
+```
+
+#### Dry Run (Preview Mode)
 
 To see what files would be deleted without actually deleting them:
 
 ```bash
 python photo_cleaner.py /path/to/your/photo/folder --dry-run
+```
+
+### GUI Usage
+
+For a more user-friendly experience, use one of the GUI interfaces:
+
+```bash
+# Web interface (recommended for most users)
+python photo_cleaner_web.py
+
+# Interactive terminal interface
+python photo_cleaner_interactive.py
 ```
 
 ## Example
@@ -43,8 +99,10 @@ The script will identify `IMG_001.RAW` and `IMG_003.RAF` for deletion since they
 ## Requirements
 
 - Python 3.6 or higher
-- No external dependencies for the main script (uses only standard library)
-- pytest (for running tests)
+- No external dependencies for the command line script (uses only standard library)
+- Flask (for web GUI): `pip install flask`
+- pytest (for running tests): `pip install pytest`
+- PyInstaller (for building executables): `pip install pyinstaller`
 
 ## Safety Features
 
