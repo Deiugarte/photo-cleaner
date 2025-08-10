@@ -88,6 +88,55 @@ The test suite covers:
 - User interaction flows
 - Edge cases (nonexistent folders, permission errors, etc.)
 
+## Building Executables
+
+You can build standalone executables that don't require Python to be installed on the target system.
+
+### Local Build
+
+Use the included build script:
+```bash
+python build.py
+```
+
+This will:
+1. Run all tests to ensure quality
+2. Build a standalone executable using PyInstaller
+3. Place the executable in the `dist/` folder
+4. Test the executable to ensure it works
+
+### Manual Build
+
+If you prefer to build manually:
+```bash
+# Install PyInstaller
+pip install pyinstaller
+
+# Build the executable
+pyinstaller --onefile --name photo-cleaner photo_cleaner.py
+
+# The executable will be in dist/photo-cleaner
+```
+
+### GitHub Actions CI/CD
+
+The project includes a GitHub Actions workflow (`.github/workflows/build-and-test.yml`) that:
+
+1. **Tests** the code on multiple Python versions (3.8-3.12)
+2. **Builds** executables for Windows, macOS, and Linux
+3. **Creates artifacts** for each platform that can be downloaded
+4. **Automatically releases** executables when you create a GitHub release
+
+#### Workflow Triggers:
+- **Push** to `main` or `develop` branches
+- **Pull requests** to `main`
+- **GitHub releases** (automatically attaches executables)
+
+#### Artifacts:
+- `photo-cleaner-windows.exe` (Windows)
+- `photo-cleaner-macos` (macOS)
+- `photo-cleaner-linux` (Linux)
+
 ## Contributing
 
 Feel free to submit issues or pull requests to improve the script.

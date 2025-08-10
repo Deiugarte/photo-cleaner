@@ -56,8 +56,11 @@ ehthumbs.db
 Thumbs.db
 
 # Project specific
-.github/
+**/copilot-instructions.md
 demo_photos/
+dist/
+build/
+*.spec
 
 # Temporary files
 *.tmp
