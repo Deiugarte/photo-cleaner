@@ -32,9 +32,17 @@ class PhotoCleaner:
     def find_files_by_extensions(self, extensions: Set[str]) -> List[Path]:
         """Find all files with specified extensions in the folder."""
         files = []
+        seen_files = set()  # Track files to avoid duplicates on case-insensitive filesystems
+        
         for ext in extensions:
-            files.extend(self.folder_path.glob(f"*{ext}"))
-            files.extend(self.folder_path.glob(f"*{ext.upper()}"))
+            # Search for both lowercase and uppercase extensions
+            for pattern in [f"*{ext}", f"*{ext.upper()}"]:
+                for file_path in self.folder_path.glob(pattern):
+                    # Use resolved path to handle case-insensitive filesystems
+                    resolved_path = file_path.resolve()
+                    if resolved_path not in seen_files:
+                        seen_files.add(resolved_path)
+                        files.append(file_path)
         return files
     
     def get_jpeg_base_names(self) -> Set[str]:

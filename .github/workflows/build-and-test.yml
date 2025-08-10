@@ -31,7 +31,7 @@ jobs:
     
     - name: Run tests
       run: |
-        python -m pytest test_photo_cleaner.py -v
+        python -m pytest test_photo_cleaner.py -v --tb=short
     
     - name: Test script functionality
       run: |
@@ -62,7 +62,7 @@ jobs:
     
     - name: Run tests before build
       run: |
-        python -m pytest test_photo_cleaner.py -v
+        python -m pytest test_photo_cleaner.py -v --tb=short
       shell: bash
     
     - name: Create dist directory
