@@ -32,15 +32,23 @@ class PhotoCleaner:
     def find_files_by_extensions(self, extensions: Set[str]) -> List[Path]:
         """Find all files with specified extensions in the folder."""
         files = []
+        seen_files = set()  # Track files to avoid duplicates on case-insensitive filesystems
+        
         for ext in extensions:
-            files.extend(self.folder_path.glob(f"*{ext}"))
-            files.extend(self.folder_path.glob(f"*{ext.upper()}"))
+            # Search for both lowercase and uppercase extensions
+            for pattern in [f"*{ext}", f"*{ext.upper()}"]:
+                for file_path in self.folder_path.glob(pattern):
+                    # Use resolved path to handle case-insensitive filesystems
+                    resolved_path = file_path.resolve()
+                    if resolved_path not in seen_files:
+                        seen_files.add(resolved_path)
+                        files.append(file_path)
         return files
     
     def get_jpeg_base_names(self) -> Set[str]:
         """Get base names of all JPEG files in the folder."""
         jpeg_files = self.find_files_by_extensions(self.jpeg_extensions)
-        return {self.get_base_name(f) for f in jpeg_files}
+        return {self.get_base_name(f).lower() for f in jpeg_files}
     
     def get_raw_files_to_delete(self) -> List[Path]:
         """Get list of RAW files that don't have corresponding JPEG files."""
@@ -49,7 +57,7 @@ class PhotoCleaner:
         
         files_to_delete = []
         for raw_file in raw_files:
-            base_name = self.get_base_name(raw_file)
+            base_name = self.get_base_name(raw_file).lower()
             if base_name not in jpeg_base_names:
                 files_to_delete.append(raw_file)
         
