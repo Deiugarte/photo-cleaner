@@ -13,12 +13,31 @@ When working with RAW photo files, photographers often end up with both RAW file
 - Dry run mode to preview what would be deleted
 - Interactive confirmation before deleting files
 - Clear error handling and user feedback
-- **Multiple user interfaces**: Command line, Web GUI, and Interactive terminal
+- **Multiple user interfaces**: Command line, Desktop GUI, Web GUI, and Interactive terminal
 - Cross-platform compatibility (Windows, macOS, Linux)
 
 ## User Interfaces
 
-### 1. Command Line Interface (CLI)
+### 1. Desktop Client (Recommended)
+
+A standalone desktop application with a native GUI - **no browser required**:
+
+```bash
+python photo_cleaner_desktop.py
+```
+
+Features:
+- 🖥️ **Native desktop application** (uses Tkinter)
+- 📁 Folder browser with easy selection
+- ☑️ Dry run toggle (preview before deleting)
+- 📋 Scrollable file list with sizes
+- 🎯 One-click scanning and cleaning
+- ✅ No web browser or server needed
+- 💾 Lightweight and fast
+
+**Perfect for users who want a simple desktop app without running a web server!**
+
+### 2. Command Line Interface (CLI)
 
 The original command-line interface for advanced users and automation:
 
@@ -26,7 +45,7 @@ The original command-line interface for advanced users and automation:
 python photo_cleaner.py /path/to/your/photo/folder
 ```
 
-### 2. Web GUI
+### 3. Web GUI
 
 A modern web-based interface that runs in your browser:
 
@@ -34,14 +53,14 @@ A modern web-based interface that runs in your browser:
 python photo_cleaner_web.py
 ```
 
-Then open http://localhost:5000 in your browser. Features:
+Then open http://localhost:15555 in your browser. Features:
 - 📁 Folder selection with path input
 - ☑️ Dry run checkbox (enabled by default)
 - 📋 File list preview with sizes
 - 🎯 One-click scanning and cleaning
 - 💻 Works on any device with a web browser
 
-### 3. Interactive Terminal
+### 4. Interactive Terminal
 
 A user-friendly menu-driven terminal interface:
 
@@ -79,7 +98,10 @@ python photo_cleaner.py /path/to/your/photo/folder --dry-run
 For a more user-friendly experience, use one of the GUI interfaces:
 
 ```bash
-# Web interface (recommended for most users)
+# Desktop client (recommended - no browser needed!)
+python photo_cleaner_desktop.py
+
+# Web interface
 python photo_cleaner_web.py
 
 # Interactive terminal interface
@@ -100,6 +122,9 @@ The script will identify `IMG_001.RAW` and `IMG_003.RAF` for deletion since they
 
 - Python 3.6 or higher
 - No external dependencies for the command line script (uses only standard library)
+- Tkinter (for desktop client): Usually included with Python, but may need installation on some Linux systems
+  - Ubuntu/Debian: `sudo apt-get install python3-tk`
+  - Fedora: `sudo dnf install python3-tkinter`
 - Flask (for web GUI): `pip install flask`
 - pytest (for running tests): `pip install pytest`
 - PyInstaller (for building executables): `pip install pyinstaller`
